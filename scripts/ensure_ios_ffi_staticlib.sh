@@ -176,11 +176,11 @@ rust_inputs_newer_than_archive() {
     "$CORE_SDK_ROOT/bindings/shared/Cargo.toml" \
     "$CORE_SDK_ROOT/storage/sqlite/Cargo.toml" \
     "$FLARE_IM_ROOT/flare-im-transport/Cargo.toml" \
-    "$FLARE_IM_ROOT/flare-im-protocol-grpc/crates/flare-proto/Cargo.toml" \
-    "$FLARE_IM_ROOT/flare-im-protocol-grpc/crates/flare-proto/build.rs" \
+    "$FLARE_IM_ROOT/flare-im-core-protocol-grpc/crates/flare-proto/Cargo.toml" \
+    "$FLARE_IM_ROOT/flare-im-core-protocol-grpc/crates/flare-proto/build.rs" \
     "$FLARE_IM_ROOT/flare-im-plugin-sdk/flare-im-plugin-protocol/Cargo.toml" \
     "$FLARE_IM_ROOT/flare-im-notify-rules/Cargo.toml" \
-    "$FLARE_IM_ROOT/flare-im-protocol-grpc/Cargo.toml"; do
+    "$FLARE_IM_ROOT/flare-im-core-protocol-grpc/Cargo.toml"; do
     [[ -e "$file" && "$file" -nt "$OUT_LIB" ]] && return 0
   done
 
@@ -192,12 +192,12 @@ rust_inputs_newer_than_archive() {
       "$CORE_SDK_ROOT/bindings/shared/src" \
       "$CORE_SDK_ROOT/storage/sqlite/src" \
       "$FLARE_IM_ROOT/flare-im-transport/src" \
-      "$FLARE_IM_ROOT/flare-im-protocol-grpc/crates/flare-proto/src" \
-      "$FLARE_IM_ROOT/flare-im-protocol-grpc/crates/flare-proto/generated/proto" \
-      "$FLARE_IM_ROOT/flare-im-protocol-grpc/proto" \
+      "$FLARE_IM_ROOT/flare-im-core-protocol-grpc/crates/flare-proto/src" \
+      "$FLARE_IM_ROOT/flare-im-core-protocol-grpc/crates/flare-proto/generated/proto" \
+      "$FLARE_IM_ROOT/flare-im-core-protocol-grpc/proto" \
       "$FLARE_IM_ROOT/flare-im-plugin-sdk/flare-im-plugin-protocol/src" \
       "$FLARE_IM_ROOT/flare-im-notify-rules/src" \
-      "$FLARE_IM_ROOT/flare-im-protocol-grpc/src" \
+      "$FLARE_IM_ROOT/flare-im-core-protocol-grpc/src" \
       -type f \( -name '*.rs' -o -name '*.proto' \) \
       -newer "$OUT_LIB" \
       -print \
